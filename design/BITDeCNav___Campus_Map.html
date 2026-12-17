@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BITDeCNav — Campus Map &amp; Live Status</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="20b81f6e25c369ed===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'status-open': '#15803D',
+        'on-status-open': '#FFFFFF',
+        'status-open-container': '#DCFCE7',
+        'on-status-open-container': '#14532D',
+        'status-closed': '#B91C1C',
+        'on-status-closed': '#FFFFFF',
+        'status-closed-container': '#FEE2E2',
+        'on-status-closed-container': '#7F1D1D',
+        'status-event': '#C2410C',
+        'on-status-event': '#FFFFFF',
+        'status-event-container': '#FFEDD5',
+        'on-status-event-container': '#7C2D12',
+        'light-primary': '#0369A1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0284C7',
+        'light-on-primary-container': '#131416',
+        'light-secondary': '#475569',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#0C4A6E',
+        'light-tertiary': '#442100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#653400',
+        'light-on-tertiary-container': '#FC922B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#E1E1EF',
+        'light-on-surface-variant': '#444651',
+        'light-outline': '#757682',
+        'light-outline-variant': '#C5C5D3',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#B6C4FF',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#05297A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#90A8FF',
+        'dark-secondary': '#BDC5EB',
+        'dark-on-secondary': '#262F4D',
+        'dark-secondary-container': '#3D4565',
+        'dark-on-secondary-container': '#ABB4D9',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#653400',
+        'dark-on-tertiary-container': '#FC922B',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#444651',
+        'dark-on-surface-variant': '#C5C5D3',
+        'dark-outline': '#8F909D',
+        'dark-outline-variant': '#444651',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#4059AA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .map-pin { cursor: pointer; transition: transform 150ms ease-out; transform-box: fill-box; transform-origin: center; }
+    .map-pin:hover { transform: scale(1.06); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen relative overflow-x-hidden">
+
+  <!-- Full-Bleed Interactive Campus Map Backdrop -->
+  <div class="relative w-full min-h-screen flex flex-col justify-between">
+    <svg id="bitdec-svg-map" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full min-h-screen block select-none lg:absolute lg:inset-0" role="img" aria-label="Interactive BITDeC Campus Map">
+      <!-- Warm Campus Ground -->
+      <rect x="0" y="0" width="1440" height="900" fill="#F3F1EC"></rect>
+      <!-- Soft Sage Green Campus Lawns & Ricefield Zone -->
+      <path d="M 380 80 C 520 40, 680 90, 740 210 C 790 310, 640 370, 490 350 C 370 335, 310 190, 380 80 Z" fill="#D5E6BE"></path>
+      <path d="M 960 440 C 1100 390, 1340 430, 1390 610 C 1430 760, 1210 850, 1020 810 C 890 780, 860 520, 960 440 Z" fill="#D5E6BE"></path>
+      <path d="M 420 580 C 530 550, 650 610, 640 730 C 630 820, 470 840, 400 760 C 360 710, 370 600, 420 580 Z" fill="#D5E6BE"></path>
+      <!-- Ornamental Campus Lagoon / Water Feature -->
+      <path d="M 1130 110 C 1270 90, 1410 140, 1440 260 L 1440 420 C 1320 440, 1180 390, 1110 290 C 1060 210, 1070 120, 1130 110 Z" fill="#7CC8F8"></path>
+      <ellipse cx="670" cy="480" rx="58" ry="34" fill="#7CC8F8"></ellipse>
+
+      <!-- Campus Walkways & Roads -->
+      <path d="M 790 860 L 790 120 M 440 430 L 1220 430 M 480 250 L 1120 250 M 540 650 L 1060 650" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+      <path d="M 790 860 L 790 120 M 440 430 L 1220 430 M 480 250 L 1120 250 M 540 650 L 1060 650" stroke="#E4E2DE" stroke-width="2" fill="none"></path>
+
+      <!-- Central Courtyard Label -->
+      <rect x="705" y="455" width="170" height="72" rx="16" fill="#FFFFFF" fill-opacity="0.85" stroke="#C5C5D3" stroke-width="1.5"></rect>
+      <text x="790" y="488" text-anchor="middle" fill="#1B1C1A" font-family="Outfit, sans-serif" font-size="14" font-weight="600">Natah Nusantara</text>
+      <text x="790" y="508" text-anchor="middle" fill="#444651" font-family="Hanken Grotesk, sans-serif" font-size="12">Central Courtyard</text>
+
+      <!-- Dynamic Walking Route -->
+      <path id="walking-route-path" d="M 790 790 L 790 430 L 630 430 L 630 270" stroke="#0369A1" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round" fill="none" opacity="0"></path>
+
+      <!-- You Are Here: Main Gate (Gapura) -->
+      <g transform="translate(790, 795)">
+        <circle cx="0" cy="0" r="18" fill="#0369A1" fill-opacity="0.18"></circle>
+        <circle cx="0" cy="0" r="9" fill="#0369A1" stroke="#FFFFFF" stroke-width="3"></circle>
+        <rect x="-78" y="16" width="156" height="26" rx="13" fill="#FFFFFF" stroke="#C5C5D3" stroke-width="1"></rect>
+        <text x="0" y="33" text-anchor="middle" fill="#0369A1" font-family="Outfit, sans-serif" font-size="12" font-weight="700">You are here: Main Gate</text>
+      </g>
+
+      <!-- Interactive Map Pins (Placeholder Positions) -->
+      <!-- 1. Cafelab & Pastry (Open) -->
+      <g class="map-pin" data-building-id="cafelab" transform="translate(630, 250)">
+        <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#15803D" stroke-width="3.5"></circle>
+        <circle cx="0" cy="0" r="16" fill="#DCFCE7"></circle>
+        <text x="0" y="5" text-anchor="middle" fill="#14532D" font-family="Outfit, sans-serif" font-size="12" font-weight="700">10</text>
+        <rect x="-58" y="28" width="116" height="24" rx="12" fill="#FFFFFF" stroke="#C5C5D3" stroke-width="1"></rect>
+        <text x="0" y="44" text-anchor="middle" fill="#1B1C1A" font-family="Hanken Grotesk, sans-serif" font-size="11" font-weight="600">Cafelab · Open</text>
+      </g>
+
+      <!-- 2. Library (Open) -->
+      <g class="map-pin" data-building-id="library" transform="translate(790, 250)">
+        <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#15803D" stroke-width="3"></circle>
+        <circle cx="0" cy="0" r="14" fill="#DCFCE7"></circle>
+        <text x="0" y="5" text-anchor="middle" fill="#14532D" font-family="Outfit, sans-serif" font-size="12" font-weight="700">09</text>
+        <rect x="-50" y="26" width="100" height="24" rx="12" fill="#FFFFFF" stroke="#C5C5D3" stroke-width="1"></rect>
+        <text x="0" y="42" text-anchor="middle" fill="#1B1C1A" font-family="Hanken Grotesk, sans-serif" font-size="11" font-weight="600">Library · Open</text>
+      </g>
+
+      <!-- 3. Graha Wiyata Hotel (Open) -->
+      <g class="map-pin" data-building-id="graha-wiyata" transform="translate(960, 250)">
+        <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#15803D" stroke-width="3"></circle>
+        <circle cx="0" cy="0" r="14" fill="#DCFCE7"></circle>
+        <text x="0" y="5" text-anchor="middle" fill="#14532D" font-family="Outfit, sans-serif" font-size="12" font-weight="700">06</text>
+        <rect x="-66" y="26" width="132" height="24" rx="12" fill="#FFFFFF" stroke="#C5C5D3" stroke-width="1"></rect>
+        <text x="0" y="42" text-anchor="middle" fill="#1B1C1A" font-family="Hanken Grotesk, sans-serif" font-size="11" font-weight="600">Graha Wiyata · Open</text>
+      </g>
+
+      <!-- 4. Office PIB (Closed) -->
+      <g class="map-pin" data-building-id="office-pib" transform="translate(1110, 250)">
+        <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#B91C1C" stroke-width="3"></circle>
+        <circle cx="0" cy="0" r="14" fill="#FEE2E2"></circle>
+        <text x="0" y="5" text-anchor="middle" fill="#7F1D1D" font-family="Outfit, sans-serif" font-size="12" font-weight="700">07</text>
+        <rect x="-62" y="26" width="124" height="24" rx="12" fill="#FFFFFF" stroke="#C5C5D3" stroke-width="1"></rect>
+        <text x="0" y="42" text-anchor="middle" fill="#7F1D1D" font-family="Hanken Grotesk, sans-serif" font-size="11" font-weight="600">Office PIB · Closed</text>
+      </g>
+
+      <!-- 5. Auditorium Khatulistiwa (Event) -->
+      <g class="map-pin" data-building-id="auditorium" transform="translate(1010, 560)">
+        <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#C2410C" stroke-width="3.5"></circle>
+        <circle cx="0" cy="0" r="16" fill="#FFEDD5"></circle>
+        <text x="0" y="5" text-anchor="middle" fill="#7C2D12" font-family="Outfit, sans-serif" font-size="12" font-weight="700">03</text>
+        <rect x="-72" y="28" width="144" height="24" rx="12" fill="#FFFFFF" stroke="#C5C5D3" stroke-width="1"></rect>
+        <text x="0" y="44" text-anchor="middle" fill="#7C2D12" font-family="Hanken Grotesk, sans-serif" font-size="11" font-weight="600">Auditorium · Event</text>
+      </g>
+
+      <!-- 6. Main Lobby (Open) -->
+      <g class="map-pin" data-building-id="main-lobby" transform="translate(790, 650)">
+        <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#15803D" stroke-width="3"></circle>
+        <circle cx="0" cy="0" r="14" fill="#DCFCE7"></circle>
+        <text x="0" y="5" text-anchor="middle" fill="#14532D" font-family="Outfit, sans-serif" font-size="12" font-weight="700">02</text>
+        <rect x="-60" y="26" width="120" height="24" rx="12" fill="#FFFFFF" stroke="#C5C5D3" stroke-width="1"></rect>
+        <text x="0" y="42" text-anchor="middle" fill="#1B1C1A" font-family="Hanken Grotesk, sans-serif" font-size="11" font-weight="600">Main Lobby · Open</text>
+      </g>
+
+      <!-- 7. Student Canteen (Open) -->
+      <g class="map-pin" data-building-id="canteen" transform="translate(490, 250)">
+        <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#15803D" stroke-width="3"></circle>
+        <circle cx="0" cy="0" r="14" fill="#DCFCE7"></circle>
+        <text x="0" y="5" text-anchor="middle" fill="#14532D" font-family="Outfit, sans-serif" font-size="12" font-weight="700">11</text>
+        <rect x="-56" y="26" width="112" height="24" rx="12" fill="#FFFFFF" stroke="#C5C5D3" stroke-width="1"></rect>
+        <text x="0" y="42" text-anchor="middle" fill="#1B1C1A" font-family="Hanken Grotesk, sans-serif" font-size="11" font-weight="600">Canteen · Open</text>
+      </g>
+    </svg>
+
+    <!-- Floating Top Navigation Bar (Inspired by Reference MP4) -->
+    <header class="relative z-20 px-page-margin pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <!-- Top-Left: Brand + Current Zone Pill -->
+      <div class="flex items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-full pl-gutter-sm pr-gutter-md py-gutter-xs shadow-sm">
+        <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+        </div>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">BITDeCNav</span>
+        <span class="h-4 w-px bg-light-outline-variant" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">BITDeC Campus</span>
+      </div>
+
+      <!-- Top-Center: Floating Pill Navigation -->
+      <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded-full p-gutter-xs shadow-sm">
+        <a href="CampusMap.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body text-label-lg" aria-current="page">
+          <span data-design-text-token="label-lg">Map</span>
+        </a>
+        <a href="../buildings/Buildings.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Buildings</span>
+        </a>
+        <a href="../todays-events/TodaysEvents.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Today&#39;s Events</span>
+        </a>
+        <a href="../staff-login/StaffLogin.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Staff Login</span>
+        </a>
+      </nav>
+
+      <!-- Top-Right: Live Time & Front Office Utility Pill -->
+      <div class="flex items-center gap-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-md py-gutter-xs shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-status-open" aria-hidden="true"></span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">09:18 WITA</span>
+        <span class="h-4 w-px bg-light-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+        <a href="../staff-login/StaffLogin.html" aria-label="Staff status portal" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Floating Workspace Layer: Left Rail + Map Popover + Right Controls -->
+    <main class="relative z-10 flex-1 px-page-margin py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start pointer-events-none">
+
+      <!-- Left Floating Directory Rail (Like Reference MP4 Left Card) -->
+      <aside aria-label="Campus Explorer Rail" class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md shadow-md flex flex-col gap-gutter-md pointer-events-auto">
+        <!-- Search & Filter Row -->
+        <form id="campus-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center bg-light-surface-container-low border border-light-outline-variant rounded-full px-gutter-md py-gutter-xs focus-within:border-light-primary">
+          <span class="material-symbols-outlined text-light-on-surface-variant mr-gutter-sm" aria-hidden="true">search</span>
+          <input id="search-input-01" type="search" aria-label="Search buildings or rooms" placeholder="Search Cafelab, Auditorium, PIB..." class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant py-gutter-xs">
+          <button type="submit" aria-label="Search" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Find</span>
+          </button>
+        </form>
+
+        <!-- Category Quick Icons (Like Reference MP4 "Explore nearby") -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <h1 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Explore Campus</h1>
+            <a href="../buildings/Buildings.html" data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary hover:underline">See all</a>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter by status">
+            <button data-filter="all" type="button" aria-pressed="true" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-sm">All (7)</button>
+            <button data-filter="open" type="button" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-status-open" aria-hidden="true"></span>Open
+            </button>
+            <button data-filter="event" type="button" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-status-event" aria-hidden="true"></span>Event
+            </button>
+            <button data-filter="closed" type="button" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-status-closed" aria-hidden="true"></span>Closed
+            </button>
+          </div>
+        </div>
+
+        <!-- Campus Building List -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div role="button" tabindex="0" data-building-id="cafelab" class="directory-row bg-light-secondary-container border border-light-primary rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnYt9Druo0wWGFzC9m5YkBzqtlr4vNd5uSRjI4o68Y1fyHQWTAmslXKkUjBuQ3F2ozvhvY68c119R0byVo5wNlwhTgdzULJvKrfpL_jn8pt7LDQtmlN4TjDSOKqQiWTlDeD3UYPr2y2A_vGo-HSkuocihu3rldxx4CswIL11EI69TiEIeaSiccZ-d1a9sg60cDTCVlguItfP7Eq7Ri4eDFUnc-wXgqs_N-K8aziOupAlKtFauKS5I" alt="Cafelab" class="w-11 h-11 rounded-sm object-cover shrink-0" data-stitch-original-src="30ce46d6462c4d8e===../../images/cafelab_front.jpg">
+              <div class="min-w-0">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Cafelab &amp; Pastry</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Near Library · 07:30–17:00</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-open-container text-on-status-open-container shrink-0">
+              <span class="w-2 h-2 rounded-full bg-status-open" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Open</span>
+            </span>
+          </div>
+
+          <div role="button" tabindex="0" data-building-id="auditorium" class="directory-row bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPWQonoewDoy5WEhlcL8ULO_UOlTsRCu62U2ytakRlTwV7TODDMAOY0zJ_6GqnPc61qsaJrNVV98QLPdldHxTRbgCA9CxD7I1ynIEUQzeOoQu_6bosUBV_sZYh1I06-YcbqnscqkdSjTsffubGMLjRBsidh7OQkQyYQjypmqkBA9TAVbJYCrQE3g9DrjUk5W_UPPAJFPDCz2y8E7d9p2os18NFSVFv7MjZgcumSQxbOWdhARzJZTir-4xx" alt="Auditorium" class="w-11 h-11 rounded-sm object-cover shrink-0" data-stitch-original-src="42908df6cfd9c4f3===../../images/auditorium_front.jpg">
+              <div class="min-w-0">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Auditorium Khatulistiwa</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Hospitality Seminar · 13:00</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-event-container text-on-status-event-container shrink-0">
+              <span class="w-2 h-2 rounded-full bg-status-event" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Event</span>
+            </span>
+          </div>
+
+          <div role="button" tabindex="0" data-building-id="office-pib" class="directory-row bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-11 h-11 rounded-sm bg-status-closed-container text-on-status-closed-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">domain</span>
+              </div>
+              <div class="min-w-0">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Office PIB</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Reopens 09:30 WITA</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-closed-container text-on-status-closed-container shrink-0">
+              <span class="w-2 h-2 rounded-full bg-status-closed" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Closed</span>
+            </span>
+          </div>
+
+          <div role="button" tabindex="0" data-building-id="graha-wiyata" class="directory-row bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-11 h-11 rounded-sm bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">hotel</span>
+              </div>
+              <div class="min-w-0">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Graha Wiyata Hotel</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">24h Front Desk · Training Wing</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-open-container text-on-status-open-container shrink-0">
+              <span class="w-2 h-2 rounded-full bg-status-open" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Open</span>
+            </span>
+          </div>
+
+          <div role="button" tabindex="0" data-building-id="main-lobby" class="directory-row bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-11 h-11 rounded-sm bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+              </div>
+              <div class="min-w-0">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Main Lobby</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Visitor Desk · Ext. 100</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-open-container text-on-status-open-container shrink-0">
+              <span class="w-2 h-2 rounded-full bg-status-open" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Open</span>
+            </span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center/Right Floating Map Popover Card (Like Reference MP4 "Dewata Beach" Popover) -->
+      <div class="lg:col-span-8 flex flex-col lg:items-end justify-between gap-gutter-lg">
+        <article id="map-popover-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full max-w-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md shadow-lg flex flex-col gap-gutter-sm pointer-events-auto lg:mt-gutter-xl">
+          <div class="flex items-start gap-gutter-md">
+            <img id="pop-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrBnYt9Druo0wWGFzC9m5YkBzqtlr4vNd5uSRjI4o68Y1fyHQWTAmslXKkUjBuQ3F2ozvhvY68c119R0byVo5wNlwhTgdzULJvKrfpL_jn8pt7LDQtmlN4TjDSOKqQiWTlDeD3UYPr2y2A_vGo-HSkuocihu3rldxx4CswIL11EI69TiEIeaSiccZ-d1a9sg60cDTCVlguItfP7Eq7Ri4eDFUnc-wXgqs_N-K8aziOupAlKtFauKS5I" alt="Cafelab and Pastry exterior" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="30ce46d6462c4d8e===../../images/cafelab_front.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <h2 id="pop-name" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Cafelab &amp; Pastry</h2>
+                <span id="pop-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-open-container text-on-status-open-container shrink-0">
+                  <span id="pop-dot" class="w-2 h-2 rounded-full bg-status-open" aria-hidden="true"></span>
+                  <span id="pop-status" data-design-text-token="label-sm" class="font-body text-label-sm">Open</span>
+                </span>
+              </div>
+              <p id="pop-landmark" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Near Library · 2 min walk</p>
+              <p id="pop-hours" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface mt-gutter-xs tabular-nums">07:30 – 17:00 WITA</p>
+            </div>
+          </div>
+
+          <p id="pop-note" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant bg-light-surface-container-low rounded-md px-gutter-sm py-gutter-xs">
+            Serving normally. Next event: Pastry Workshop at 13:00 WITA.
+          </p>
+
+          <div id="route-banner" hidden class="bg-light-secondary-container text-light-on-secondary-container rounded-md px-gutter-sm py-gutter-xs flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_walk</span>
+            <span id="route-text" data-design-text-token="label-sm" class="font-body text-label-sm">2 min walk (140 m) from Main Gate</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button id="btn-get-directions" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Get Directions</span>
+            </button>
+            <a href="../building-detail/BuildingDetail.html" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">More details</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- Bottom Floating Legend & Front Office Strip -->
+    <footer class="relative z-20 px-page-margin pb-gutter-md flex flex-wrap items-center justify-between gap-gutter-md pointer-events-none">
+      <div class="inline-flex flex-wrap items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-md py-gutter-xs shadow-sm pointer-events-auto">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Legend:</span>
+        <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-status-open" aria-hidden="true"></span><span data-design-text-token="label-sm" class="font-body text-label-sm">Open</span></span>
+        <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-status-event" aria-hidden="true"></span><span data-design-text-token="label-sm" class="font-body text-label-sm">Event</span></span>
+        <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-status-closed" aria-hidden="true"></span><span data-design-text-token="label-sm" class="font-body text-label-sm">Closed</span></span>
+      </div>
+
+      <div class="inline-flex flex-wrap items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-md py-gutter-xs shadow-sm pointer-events-auto">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Front Office: Main Lobby (ext. 100) · PIB (ext. 102)</span>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="30ce46d6462c4d8e===../../images/cafelab_front.jpg|||42908df6cfd9c4f3===../../images/auditorium_front.jpg|||42908df6cfd9c4f3===../../images/auditorium_front.jpg|||30ce46d6462c4d8e===../../images/cafelab_front.jpg|||42908df6cfd9c4f3===../../images/auditorium_front.jpg|||30ce46d6462c4d8e===../../images/cafelab_front.jpg|||30ce46d6462c4d8e===../../images/cafelab_front.jpg">
+    (function () {
+      var data = {
+        "cafelab": { name: "Cafelab & Pastry", status: "open", label: "Open", landmark: "Near Library · 2 min walk", hours: "07:30 – 17:00 WITA", note: "Serving normally. Next event: Pastry Workshop at 13:00 WITA.", photo: "https://lh3.googleusercontent.com/aida/ALJJyrBnYt9Druo0wWGFzC9m5YkBzqtlr4vNd5uSRjI4o68Y1fyHQWTAmslXKkUjBuQ3F2ozvhvY68c119R0byVo5wNlwhTgdzULJvKrfpL_jn8pt7LDQtmlN4TjDSOKqQiWTlDeD3UYPr2y2A_vGo-HSkuocihu3rldxx4CswIL11EI69TiEIeaSiccZ-d1a9sg60cDTCVlguItfP7Eq7Ri4eDFUnc-wXgqs_N-K8aziOupAlKtFauKS5I", route: "M 790 790 L 790 430 L 630 430 L 630 274", walk: "2 min walk (140 m) from Main Gate" },
+        "auditorium": { name: "Auditorium Khatulistiwa", status: "event", label: "Event", landmark: "East Courtyard · 2 min walk", hours: "08:30 – 13:00 WITA (Event)", note: "Hosting: National Hospitality Seminar. Public entry via East Gate.", photo: "https://lh3.googleusercontent.com/aida/ALJJyrAPWQonoewDoy5WEhlcL8ULO_UOlTsRCu62U2ytakRlTwV7TODDMAOY0zJ_6GqnPc61qsaJrNVV98QLPdldHxTRbgCA9CxD7I1ynIEUQzeOoQu_6bosUBV_sZYh1I06-YcbqnscqkdSjTsffubGMLjRBsidh7OQkQyYQjypmqkBA9TAVbJYCrQE3g9DrjUk5W_UPPAJFPDCz2y8E7d9p2os18NFSVFv7MjZgcumSQxbOWdhARzJZTir-4xx", route: "M 790 790 L 790 650 L 1010 650 L 1010 584", walk: "2 min walk (125 m) from Main Gate" },
+        "office-pib": { name: "Office PIB", status: "closed", label: "Closed", landmark: "Beside Graha Wiyata · 4 min walk", hours: "Reopens 09:30 WITA", note: "Closed for staff briefing. Visit Main Lobby Desk (ext. 100) for urgent help.", photo: "https://lh3.googleusercontent.com/aida/ALJJyrAPWQonoewDoy5WEhlcL8ULO_UOlTsRCu62U2ytakRlTwV7TODDMAOY0zJ_6GqnPc61qsaJrNVV98QLPdldHxTRbgCA9CxD7I1ynIEUQzeOoQu_6bosUBV_sZYh1I06-YcbqnscqkdSjTsffubGMLjRBsidh7OQkQyYQjypmqkBA9TAVbJYCrQE3g9DrjUk5W_UPPAJFPDCz2y8E7d9p2os18NFSVFv7MjZgcumSQxbOWdhARzJZTir-4xx", route: "M 790 790 L 790 250 L 1110 250", walk: "4 min walk (260 m) from Main Gate" },
+        "graha-wiyata": { name: "Graha Wiyata Hotel", status: "open", label: "Open", landmark: "North-east wing · 3 min walk", hours: "Open 24 Hours (WITA)", note: "Hotel lobby and training suites open for guest check-in.", photo: "https://lh3.googleusercontent.com/aida/ALJJyrBnYt9Druo0wWGFzC9m5YkBzqtlr4vNd5uSRjI4o68Y1fyHQWTAmslXKkUjBuQ3F2ozvhvY68c119R0byVo5wNlwhTgdzULJvKrfpL_jn8pt7LDQtmlN4TjDSOKqQiWTlDeD3UYPr2y2A_vGo-HSkuocihu3rldxx4CswIL11EI69TiEIeaSiccZ-d1a9sg60cDTCVlguItfP7Eq7Ri4eDFUnc-wXgqs_N-K8aziOupAlKtFauKS5I", route: "M 790 790 L 790 250 L 960 250", walk: "3 min walk (210 m) from Main Gate" },
+        "main-lobby": { name: "Main Lobby", status: "open", label: "Open", landmark: "Ahead of Main Gate · 1 min walk", hours: "07:00 – 20:00 WITA", note: "Visitor registration, security desk, and campus directions.", photo: "https://lh3.googleusercontent.com/aida/ALJJyrAPWQonoewDoy5WEhlcL8ULO_UOlTsRCu62U2ytakRlTwV7TODDMAOY0zJ_6GqnPc61qsaJrNVV98QLPdldHxTRbgCA9CxD7I1ynIEUQzeOoQu_6bosUBV_sZYh1I06-YcbqnscqkdSjTsffubGMLjRBsidh7OQkQyYQjypmqkBA9TAVbJYCrQE3g9DrjUk5W_UPPAJFPDCz2y8E7d9p2os18NFSVFv7MjZgcumSQxbOWdhARzJZTir-4xx", route: "M 790 790 L 790 672", walk: "1 min walk (30 m) from Main Gate" },
+        "library": { name: "Library", status: "open", label: "Open", landmark: "North of Courtyard · 2 min walk", hours: "08:00 – 17:00 WITA", note: "Quiet study hall and digital archive open.", photo: "https://lh3.googleusercontent.com/aida/ALJJyrBnYt9Druo0wWGFzC9m5YkBzqtlr4vNd5uSRjI4o68Y1fyHQWTAmslXKkUjBuQ3F2ozvhvY68c119R0byVo5wNlwhTgdzULJvKrfpL_jn8pt7LDQtmlN4TjDSOKqQiWTlDeD3UYPr2y2A_vGo-HSkuocihu3rldxx4CswIL11EI69TiEIeaSiccZ-d1a9sg60cDTCVlguItfP7Eq7Ri4eDFUnc-wXgqs_N-K8aziOupAlKtFauKS5I", route: "M 790 790 L 790 272", walk: "2 min walk (160 m) from Main Gate" },
+        "canteen": { name: "Student Canteen", status: "open", label: "Open", landmark: "West wing · 3 min walk", hours: "07:00 – 16:00 WITA", note: "All food stalls open for breakfast and lunch.", photo: "https://lh3.googleusercontent.com/aida/ALJJyrBnYt9Druo0wWGFzC9m5YkBzqtlr4vNd5uSRjI4o68Y1fyHQWTAmslXKkUjBuQ3F2ozvhvY68c119R0byVo5wNlwhTgdzULJvKrfpL_jn8pt7LDQtmlN4TjDSOKqQiWTlDeD3UYPr2y2A_vGo-HSkuocihu3rldxx4CswIL11EI69TiEIeaSiccZ-d1a9sg60cDTCVlguItfP7Eq7Ri4eDFUnc-wXgqs_N-K8aziOupAlKtFauKS5I", route: "M 790 790 L 790 250 L 490 250", walk: "3 min walk (220 m) from Main Gate" }
+      };
+      var styles = {
+        open: { b: "bg-status-open-container text-on-status-open-container", d: "bg-status-open" },
+        event: { b: "bg-status-event-container text-on-status-event-container", d: "bg-status-event" },
+        closed: { b: "bg-status-closed-container text-on-status-closed-container", d: "bg-status-closed" }
+      };
+      var current = "cafelab";
+      function select(id) {
+        var b = data[id];
+        if (!b) return;
+        current = id;
+        document.getElementById("pop-name").textContent = b.name;
+        document.getElementById("pop-landmark").textContent = b.landmark;
+        document.getElementById("pop-hours").textContent = b.hours;
+        document.getElementById("pop-note").textContent = b.note;
+        document.getElementById("pop-photo").src = b.photo;
+        document.getElementById("pop-status").textContent = b.label;
+        document.getElementById("pop-badge").className = "inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full shrink-0 " + styles[b.status].b;
+        document.getElementById("pop-dot").className = "w-2 h-2 rounded-full " + styles[b.status].d;
+        document.getElementById("route-banner").hidden = true;
+        document.getElementById("walking-route-path").setAttribute("opacity", "0");
+        document.querySelectorAll(".directory-row").forEach(function (r) {
+          var active = r.getAttribute("data-building-id") === id;
+          r.classList.toggle("bg-light-secondary-container", active);
+          r.classList.toggle("border-light-primary", active);
+          r.classList.toggle("bg-light-surface-container-low", !active);
+          r.classList.toggle("border-light-outline-variant", !active);
+        });
+      }
+      document.querySelectorAll(".map-pin, .directory-row").forEach(function (el) {
+        el.addEventListener("click", function () { select(el.getAttribute("data-building-id")); });
+      });
+      document.getElementById("btn-get-directions").addEventListener("click", function () {
+        var b = data[current];
+        var p = document.getElementById("walking-route-path");
+        p.setAttribute("d", b.route);
+        p.setAttribute("opacity", "1");
+        document.getElementById("route-text").textContent = b.walk;
+        document.getElementById("route-banner").hidden = false;
+      });
+      document.querySelectorAll(".filter-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var f = chip.getAttribute("data-filter");
+          document.querySelectorAll(".filter-chip").forEach(function (c) {
+            c.setAttribute("aria-pressed", "false");
+            c.classList.remove("bg-light-primary", "text-light-on-primary");
+            c.classList.add("bg-light-surface-container-low", "text-light-on-surface", "border", "border-light-outline-variant");
+          });
+          chip.setAttribute("aria-pressed", "true");
+          chip.classList.add("bg-light-primary", "text-light-on-primary");
+          chip.classList.remove("bg-light-surface-container-low", "text-light-on-surface", "border", "border-light-outline-variant");
+          document.querySelectorAll(".map-pin").forEach(function (pin) {
+            var id = pin.getAttribute("data-building-id");
+            pin.style.opacity = (f === "all" || (data[id] && data[id].status === f)) ? "1" : "0.25";
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
