@@ -247,7 +247,7 @@ export function CampusDiagram3D({
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.04;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -271,8 +271,8 @@ export function CampusDiagram3D({
     renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#ECE9E0');
-    scene.fog = new THREE.Fog('#ECE9E0', 135, 250);
+    scene.background = new THREE.Color('#F5F2EB');
+    scene.fog = new THREE.Fog('#F5F2EB', 140, 260);
 
     // Studio Environment Reflection (mandatory per Three.js directives)
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -308,11 +308,11 @@ export function CampusDiagram3D({
     controls.screenSpacePanning = false;
     controls.update();
 
-    // Warm/Cool 3-Point Outdoor Daylight Rig
-    const hemiLight = new THREE.HemisphereLight(0xd9ecff, 0x9b9282, 0.92);
+    // Crisp sunlit outdoor daylight rig
+    const hemiLight = new THREE.HemisphereLight(0xe6f4ff, 0x6f844e, 0.96);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.75);
+    const keyLight = new THREE.DirectionalLight(0xfff7e6, 1.82);
     keyLight.position.set(42, 68, 46);
     keyLight.castShadow = !isSoftwareGl;
     keyLight.shadow.mapSize.width = 2048;
@@ -327,7 +327,7 @@ export function CampusDiagram3D({
     keyLight.shadow.normalBias = 0.02;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xcfe4ff, 0.45);
+    const rimLight = new THREE.DirectionalLight(0xd8ecff, 0.48);
     rimLight.position.set(-45, 32, -45);
     scene.add(rimLight);
 
@@ -714,7 +714,7 @@ export function CampusDiagram3D({
         detailMode
           ? 'relative w-full h-[38dvh] min-h-[260px] max-h-[380px] lg:max-h-none lg:h-full lg:min-h-screen lg:absolute lg:inset-0'
           : 'fixed inset-0 w-full h-[100dvh] lg:h-full lg:min-h-screen lg:absolute lg:inset-0'
-      } block select-none bg-[#ECE9E0] overflow-hidden`}
+      } block select-none bg-[#F5F2EB] overflow-hidden`}
       role="region"
       aria-label={
         detailMode && selected
@@ -727,7 +727,7 @@ export function CampusDiagram3D({
 
       {/* Graceful WebGL Fallback */}
       {(webglLost || webglUnavailable) && (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#ECE9E0] p-6 z-10">
+        <div className="absolute inset-0 flex items-center justify-center bg-[#F5F2EB] p-6 z-10">
           <div className="max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-6 text-center shadow-md">
             <p className="font-headline text-title-md text-light-on-surface">
               Interactive 3D view paused
@@ -877,7 +877,7 @@ export function CampusDiagram3D({
           >
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-light-outline-variant">
               <h2 className="font-headline text-title-md text-light-on-surface">
-                Campus Legenda (1–32)
+                Campus Legenda (1–{buildings.length})
               </h2>
               <button
                 type="button"
@@ -962,7 +962,7 @@ export function CampusDiagram3D({
                       : 'text-light-on-surface hover:bg-light-surface-container-low'
                   }`}
                 >
-                  Legenda 1–32
+                  Legenda 1–{buildings.length}
                 </button>
                 <span className="h-4 w-px bg-light-outline-variant mx-0.5 shrink-0" aria-hidden="true" />
                 <button

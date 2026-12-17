@@ -15,7 +15,7 @@ import {
   VisitorReport,
 } from '../types';
 
-const STORAGE_KEY = 'bitdecnav_state_v2';
+const STORAGE_KEY = 'bitdecnav_state_v10';
 
 interface StoredState {
   buildings: Building[];

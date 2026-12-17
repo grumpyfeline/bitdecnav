@@ -160,7 +160,7 @@ export function CampusMapView() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search buildings or rooms"
-                placeholder="Search #1–32, Cafelab, Auditorium, PIB..."
+                placeholder="Search #1–34, Cafelab, Auditorium, PIB..."
                 className="w-full bg-transparent border-none focus:ring-0 focus:outline-none font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant py-gutter-xs"
               />
               <button

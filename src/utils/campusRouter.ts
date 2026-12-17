@@ -27,7 +27,7 @@ const INTERSECTION_NODES: GraphNode[] = [
   // South Entrance & Plaza
   { id: 'n-highway-gate', x: -2, z: 43.5, label: 'Main Driveway' },
   { id: 'n-roundabout-s', x: -2, z: 39, label: 'Arrival Loop' },
-  { id: 'n-roundabout-e', x: 5, z: 33, label: 'South-East Loop' },
+  { id: 'n-roundabout-e', x: 4.6, z: 32.0, label: 'South-East Loop' },
   { id: 'n-roundabout-w', x: -9, z: 34.5, label: 'South-West Loop' },
   { id: 'n-gate-front', x: -2, z: 29.5, label: 'Gapura Bhagawan Plaza' },
 
@@ -41,49 +41,62 @@ const INTERSECTION_NODES: GraphNode[] = [
   { id: 'n-natah-w', x: -10.5, z: 12.5, label: 'Natah West Promenade' },
   { id: 'n-natah-e', x: 5.5, z: 12.5, label: 'Natah East Promenade' },
 
-  // West Courtyard & Bhineka Wing
+  // West Courtyard & Auditorium Dr Franz / Lecture Hall Wing
   { id: 'n-bhineka-jct', x: -10.5, z: 17, label: 'West Wing Junction' },
+  { id: 'n-lecture-east', x: -10.5, z: 11.6, label: 'Pancasila Room Frontage' },
+  { id: 'n-tiny-road-s', x: -16.4, z: 17, label: 'West Toilet Junction' },
   { id: 'n-west-toilet-jct', x: -19, z: 17, label: 'West Restroom Path' },
-  { id: 'n-bhineka-front', x: -28.5, z: 17, label: 'Gedung Bhineka Path' },
+  { id: 'n-bhineka-front', x: -27.5, z: 12, label: 'Pancasila & Auditorium Path' },
+  { id: 'n-tiny-road-mid', x: -17.25, z: 6.2, label: 'S Hall & B Hall Lane' },
+  { id: 'n-tiny-road-n', x: -17.0, z: -0.2, label: 'Pancasila Building Approach' },
 
-  // East Courtyard (Auditorium & Dormitories)
-  { id: 'n-aud-jct', x: 5.5, z: 19, label: 'Auditorium Walkway' },
-  { id: 'n-dorm-jct', x: 5.5, z: 4.5, label: 'Dormitory Walkway' },
-  { id: 'n-dorm2-jct', x: 15, z: 4.5, label: 'East Residential Path' },
+  // East Courtyard (Bhineka Building & Dormitories)
+  { id: 'n-aud-jct', x: 5.5, z: 19, label: 'Bhineka Building Walkway' },
+  { id: 'n-dorm-jct', x: 12.6, z: 9.6, label: 'Dormitory Walkway' },
+  { id: 'n-dorm2-jct', x: 21.4, z: 9.6, label: 'East Residential Path' },
 
   // Central VVIP Spine (between Natah & Academic Row)
-  { id: 'n-vvip-center', x: -2, z: 2.5, label: 'VVIP Nusantara Pavilion' },
+  { id: 'n-vvip-center', x: -2.5, z: 2.5, label: 'VVIP Nusantara Pavilion' },
   { id: 'n-spine-w', x: -10.5, z: -0.2, label: 'West Academic Spine' },
   { id: 'n-spine-c', x: -2, z: -0.2, label: 'Central Academic Spine' },
+  { id: 'n-spine-mid', x: 3.9, z: -0.2, label: 'Central Corridor' },
   { id: 'n-spine-e', x: 5.5, z: -0.2, label: 'East Academic Spine' },
-  { id: 'n-graha-jct', x: 14, z: -0.2, label: 'Graha Wiyata Promenade' },
-  { id: 'n-pib-jct', x: 27, z: -0.2, label: 'Office PIB Promenade' },
+  { id: 'n-graha-jct', x: 14.2, z: -0.2, label: 'Graha Wiyata Promenade' },
+  { id: 'n-pib-jct', x: 23.6, z: -0.2, label: 'Office PIB Promenade' },
 
   // Academic & Lab Corridor
   { id: 'n-canteen-jct', x: -10.5, z: -5.5, label: 'West Academic Wing' },
   { id: 'n-dosen-jct', x: -10.5, z: -11, label: 'North-West Lab Corridor' },
   { id: 'n-lab-bcps-jct', x: -4, z: -11, label: 'North Lab Corridor' },
   { id: 'n-lab-toilet-jct', x: 1.5, z: -11, label: 'North Lab Corridor' },
-  { id: 'n-lab-e-jct', x: 5.5, z: -11, label: 'North-East Lab Corridor' },
-  { id: 'n-shop-jct', x: 5.5, z: -3.5, label: 'East Academic Walkway' },
-  { id: 'n-klinik-jct', x: 5.5, z: -8.5, label: 'East Clinic Walkway' },
-  { id: 'n-receiving-jct', x: 5.5, z: -17, label: 'North Service Walkway' },
+  { id: 'n-lab-e-jct', x: 3.9, z: -11, label: 'North-East Lab Corridor' },
+  { id: 'n-shop-jct', x: 3.9, z: -3.5, label: 'Campus Shop Walkway' },
+  { id: 'n-klinik-jct', x: 3.9, z: -8.5, label: 'Klinik & Lab Walkway' },
+  { id: 'n-kitchen-pib-jct', x: 3.9, z: -13.5, label: 'Kitchen PIB Walkway' },
+  { id: 'n-receiving-jct', x: 3.9, z: -17.5, label: 'North Service Walkway' },
 
   // Outer Perimeter Loop Road (West, North, East)
-  { id: 'n-perim-sw', x: -21, z: 31, label: 'South-West Perimeter Road' },
-  { id: 'n-perim-w1', x: -31.5, z: 22, label: 'West Perimeter Road' },
-  { id: 'n-perim-w2', x: -31.5, z: 1, label: 'West Perimeter Road' },
-  { id: 'n-perim-nw1', x: -19, z: -2, label: 'North-West Perimeter Road' },
-  { id: 'n-perim-nw2', x: -19, z: -26, label: 'North Lagoon Road' },
-  { id: 'n-perim-nc', x: 1.5, z: -26, label: 'North Stadium Road' },
-  { id: 'n-perim-ne', x: 22, z: -26, label: 'North-East Service Road' },
-  { id: 'n-perim-workshop', x: 22.5, z: -37, label: 'North-East Workshop Road' },
-  { id: 'n-perim-top-e', x: 22.5, z: -51, label: 'North Service Road' },
-  { id: 'n-perim-top-c', x: 8, z: -51, label: 'North Athletic Boundary' },
-  { id: 'n-perim-e1', x: 30, z: -22, label: 'East Utility Road' },
-  { id: 'n-perim-e2', x: 30, z: 8, label: 'East Perimeter Road' },
-  { id: 'n-perim-se', x: 22, z: 24, label: 'South-East Perimeter Road' },
-  { id: 'n-perim-bbraun', x: 13, z: 29, label: 'South-East Gateway' },
+  { id: 'n-perim-sw', x: -23.5, z: 32.5, label: 'South-West Perimeter Road' },
+  { id: 'n-perim-w1', x: -34.5, z: 23, label: 'West Perimeter Road' },
+  { id: 'n-perim-w2', x: -34.5, z: 1.5, label: 'West Perimeter Road' },
+  { id: 'n-perim-nw1', x: -23.8, z: -2, label: 'North-West Perimeter Road' },
+  { id: 'n-perim-nw2', x: -22.5, z: -25.5, label: 'North Lagoon Road' },
+  { id: 'n-perim-nc', x: 1.5, z: -25.5, label: 'North Stadium Road' },
+  { id: 'n-perim-ne', x: 20, z: -25.5, label: 'North-East Service Road' },
+  { id: 'n-perim-workshop', x: 20, z: -37, label: 'North-East Workshop Road' },
+  { id: 'n-perim-top-e', x: 20, z: -50.5, label: 'North Service Road' },
+  { id: 'n-perim-top-c', x: 8, z: -50.5, label: 'North Athletic Boundary' },
+  { id: 'n-perim-top-w', x: -22.5, z: -50.5, label: 'North-West Athletic Road' },
+  { id: 'n-perim-e1', x: 31, z: -18, label: 'East Utility Road' },
+  { id: 'n-perim-e2', x: 31.2, z: 8, label: 'East Perimeter Road' },
+  { id: 'n-perim-se', x: 30.5, z: 26, label: 'South-East Perimeter Road' },
+  { id: 'n-perim-bbraun-s', x: 26.5, z: 31.8, label: 'BBraun Outer Loop' },
+  { id: 'n-bbraun-fuse', x: 20.2, z: 30.8, label: 'South-East Junction' },
+  { id: 'n-fork-split', x: 6.8, z: 28.2, label: 'Roundabout East Fork' },
+  { id: 'n-fork-upper', x: 8.5, z: 25.0, label: 'Bhineka South Road' },
+  { id: 'n-fork-upper-mid', x: 15.8, z: 26.8, label: 'Bhineka Bypass Road' },
+  { id: 'n-fork-lower', x: 11.8, z: 32.6, label: 'Parking Frontage Road' },
+  { id: 'n-parking-entry', x: 14.5, z: 32.0, label: 'Parking Access' },
 ];
 
 // Undirected walkway & perimeter road connections
@@ -95,7 +108,7 @@ const BASE_EDGES: Array<[string, string]> = [
   ['n-roundabout-s', 'n-roundabout-w'],
   ['n-roundabout-e', 'n-gate-front'],
   ['n-roundabout-w', 'n-gate-front'],
-  ['n-roundabout-e', 'n-perim-bbraun'],
+  ['n-roundabout-e', 'n-fork-split'],
   ['n-roundabout-w', 'n-perim-sw'],
 
   // Gate -> Lobby -> Natah -> VVIP -> Spine
@@ -108,23 +121,29 @@ const BASE_EDGES: Array<[string, string]> = [
   ['n-natah-center', 'n-vvip-center'],
   ['n-vvip-center', 'n-spine-c'],
 
-  // West Courtyard Spine
+  // West Courtyard Spine & Tiny S/B Hall Lane
   ['n-lobby-w', 'n-bhineka-jct'],
-  ['n-bhineka-jct', 'n-natah-w'],
+  ['n-bhineka-jct', 'n-lecture-east'],
+  ['n-lecture-east', 'n-natah-w'],
   ['n-natah-w', 'n-spine-w'],
-  ['n-bhineka-jct', 'n-west-toilet-jct'],
+  ['n-bhineka-jct', 'n-tiny-road-s'],
+  ['n-tiny-road-s', 'n-west-toilet-jct'],
   ['n-west-toilet-jct', 'n-bhineka-front'],
+  ['n-tiny-road-s', 'n-tiny-road-mid'],
+  ['n-tiny-road-mid', 'n-tiny-road-n'],
+  ['n-tiny-road-n', 'n-spine-w'],
 
   // East Courtyard Spine
   ['n-lobby-e', 'n-aud-jct'],
   ['n-aud-jct', 'n-natah-e'],
-  ['n-natah-e', 'n-dorm-jct'],
-  ['n-dorm-jct', 'n-spine-e'],
+  ['n-natah-e', 'n-spine-e'],
+  ['n-lobby-e', 'n-dorm-jct'],
   ['n-dorm-jct', 'n-dorm2-jct'],
 
   // Central Academic Spine (East-West)
   ['n-spine-w', 'n-spine-c'],
-  ['n-spine-c', 'n-spine-e'],
+  ['n-spine-c', 'n-spine-mid'],
+  ['n-spine-mid', 'n-spine-e'],
   ['n-spine-e', 'n-graha-jct'],
   ['n-graha-jct', 'n-pib-jct'],
 
@@ -136,11 +155,12 @@ const BASE_EDGES: Array<[string, string]> = [
   ['n-lab-toilet-jct', 'n-lab-e-jct'],
   ['n-spine-c', 'n-lab-bcps-jct'],
 
-  // East Academic & Clinic Corridor
-  ['n-spine-e', 'n-shop-jct'],
+  // Centralized Academic & Clinic Corridor (#18, #17, #16)
+  ['n-spine-mid', 'n-shop-jct'],
   ['n-shop-jct', 'n-klinik-jct'],
   ['n-klinik-jct', 'n-lab-e-jct'],
-  ['n-lab-e-jct', 'n-receiving-jct'],
+  ['n-lab-e-jct', 'n-kitchen-pib-jct'],
+  ['n-kitchen-pib-jct', 'n-receiving-jct'],
 
   // Connect inner campus to outer perimeter loop
   ['n-spine-w', 'n-perim-nw1'],
@@ -157,20 +177,30 @@ const BASE_EDGES: Array<[string, string]> = [
   ['n-perim-nw1', 'n-perim-nw2'],
   ['n-perim-nw2', 'n-perim-nc'],
   ['n-perim-nc', 'n-perim-ne'],
+  ['n-perim-nw2', 'n-perim-top-w'],
+  ['n-perim-top-w', 'n-perim-top-c'],
+  ['n-perim-top-c', 'n-perim-top-e'],
   ['n-perim-ne', 'n-perim-workshop'],
   ['n-perim-workshop', 'n-perim-top-e'],
-  ['n-perim-top-e', 'n-perim-top-c'],
   ['n-perim-ne', 'n-perim-e1'],
   ['n-perim-e1', 'n-perim-e2'],
   ['n-perim-e2', 'n-perim-se'],
-  ['n-perim-se', 'n-perim-bbraun'],
+  ['n-perim-se', 'n-perim-bbraun-s'],
+  ['n-perim-bbraun-s', 'n-bbraun-fuse'],
+  ['n-fork-split', 'n-fork-upper'],
+  ['n-fork-upper', 'n-fork-upper-mid'],
+  ['n-fork-upper-mid', 'n-bbraun-fuse'],
+  ['n-fork-split', 'n-fork-lower'],
+  ['n-fork-lower', 'n-parking-entry'],
+  ['n-parking-entry', 'n-bbraun-fuse'],
+  ['n-lobby-e', 'n-fork-upper'],
 ];
 
 // Each building connects to its real walkway entrance junction(s)
 const BUILDING_ACCESS_LINKS: Record<string, string[]> = {
   'gapura-bhagawan': ['n-gate-front'],
   'main-lobby': ['n-lobby-front'],
-  auditorium: ['n-aud-jct'],
+  auditorium: ['n-bhineka-front'],
   dormitory: ['n-dorm-jct'],
   'dormitory-2': ['n-dorm2-jct'],
   'graha-wiyata': ['n-graha-jct'],
@@ -183,7 +213,7 @@ const BUILDING_ACCESS_LINKS: Record<string, string[]> = {
   'praktikal-lab': ['n-dosen-jct', 'n-lab-bcps-jct'],
   'kitchen-lab-bcps': ['n-lab-bcps-jct'],
   toilet: ['n-lab-toilet-jct'],
-  'kitchen-lab-pib': ['n-lab-e-jct'],
+  'kitchen-lab-pib': ['n-kitchen-pib-jct'],
   'klinik-cromalab': ['n-klinik-jct'],
   shop: ['n-shop-jct'],
   genset: ['n-dosen-jct', 'n-perim-nw2'],
@@ -194,12 +224,14 @@ const BUILDING_ACCESS_LINKS: Record<string, string[]> = {
   'gudang-workshop': ['n-perim-workshop'],
   'gudang-umum': ['n-perim-top-e'],
   'kandang-sapi': ['n-perim-top-c'],
-  'gedung-bbraun': ['n-perim-se', 'n-perim-bbraun'],
-  'parkir-gabungan': ['n-roundabout-e', 'n-perim-bbraun'],
-  'gedung-bhineka': ['n-bhineka-front'],
+  'gedung-bbraun': ['n-perim-se', 'n-perim-bbraun-s'],
+  'parkir-gabungan': ['n-parking-entry'],
+  'gedung-bhineka': ['n-aud-jct'],
   'security-pos': ['n-highway-gate'],
   ricefield: ['n-roundabout-w', 'n-perim-sw'],
   'natah-nusantara': ['n-natah-center'],
+  'lecture-hall': ['n-lecture-east', 'n-tiny-road-mid'],
+  'pancasila-building': ['n-bhineka-front'],
 };
 
 function simplifyPoints(pts: Array<[number, number]>): Array<[number, number]> {
