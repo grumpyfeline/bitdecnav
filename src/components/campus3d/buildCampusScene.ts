@@ -1131,43 +1131,61 @@ export function buildCampusScene(
     [-9, 34.5],
     [-23.5, 32.5],
     [-35.5, 20.5],
-    [-35.5, 7.5],
-    [-23.8, -2],
+    [-35.5, 1.5],
+    [-31.5, -2.5],
+    [-23.8, -2.5],
     [-22.5, -25.5],
     [-22.5, -50.5],
     [20, -50.5],
-    [20, -25.5],
-    [30.5, -18],
+    [20, -17.0],
+    [31.5, -14.0],
     [31.5, 8],
     [30.5, 26],
     [26.5, 31.8],
     [20.2, 30.8],
-    [11.8, 32.6],
-    [6.8, 28.2],
-    [4.6, 32.0],
   ];
   buildRoadStrip(outerLoop, 2.35, 0.044);
 
-  // Tiny road squeezing between Lecture Hall S Hall & B Hall out to 2-story Pancasila Building
+  // Two distinct roads exiting directly from the arrival roundabout into the east grounds:
+  // 1. Upper branch: exits top-east of roundabout / entrance plaza, passing in front of #29 Bhineka Building
   buildRoadStrip(
     [
-      [-16.4, 17.0],
-      [-17.25, 11.5],
-      [-17.25, 3.0],
-      [-17.0, -2.2],
-    ],
-    1.12,
-    0.045,
-    roadMat
-  );
-
-  // Upper branch leaving right roundabout fork & fusing at [20.2, 30.8] before heading to #27
-  buildRoadStrip(
-    [
-      [6.8, 28.2],
+      [3.2, 28.5],
       [8.5, 25.0],
       [15.8, 26.8],
       [20.2, 30.8],
+    ],
+    2.1,
+    0.044
+  );
+
+  // 2. Lower branch: exits south-east of roundabout, curving past #28 Parkir Gabungan to fuse with upper branch
+  buildRoadStrip(
+    [
+      [4.8, 36.5],
+      [10.5, 35.0],
+      [15.5, 33.0],
+      [20.2, 30.8],
+    ],
+    2.1,
+    0.044
+  );
+
+  // 3. Roundabout east rim connector completing the green triangular island boundary
+  buildRoadStrip(
+    [
+      [3.2, 28.5],
+      [4.8, 36.5],
+    ],
+    2.1,
+    0.044
+  );
+
+  // 4. Plaza connector from Gapura Bhagawan to the upper branch entrance
+  buildRoadStrip(
+    [
+      [-2.0, 29.5],
+      [3.2, 28.5],
     ],
     2.1,
     0.044
@@ -1177,12 +1195,35 @@ export function buildCampusScene(
   buildRoadStrip(
     [
       [14.5, 39.0],
-      [14.5, 32.0],
+      [14.5, 33.0],
     ],
     1.85,
     0.041,
     laneMat
   );
+
+  // Angled parking bay with 3 white visitor cars inside the green triangular island along the upper road
+  const bayPadGeo = track(new THREE.BoxGeometry(3.6, 0.05, 1.8));
+  const bayPad = new THREE.Mesh(bayPadGeo, laneMat);
+  bayPad.position.set(15.2, 0.046, 28.2);
+  bayPad.rotation.y = -0.22;
+  bayPad.receiveShadow = true;
+  root.add(bayPad);
+
+  const whiteCarGeo = track(new THREE.BoxGeometry(0.72, 0.36, 1.25));
+  const carWhiteMat = getSolidMat(0xf8fafc);
+  for (let ci = 0; ci < 3; ci++) {
+    const carMesh = new THREE.Mesh(whiteCarGeo, carWhiteMat);
+    const offset = (ci - 1) * 1.05;
+    carMesh.position.set(
+      15.2 + offset * Math.cos(-0.22),
+      0.23,
+      28.2 - offset * Math.sin(-0.22)
+    );
+    carMesh.rotation.y = -0.22;
+    carMesh.castShadow = true;
+    root.add(carMesh);
+  }
 
   // Mid-north cross-campus connector separating academic row from athletic fields
   buildRoadStrip(
@@ -1304,6 +1345,17 @@ export function buildCampusScene(
     [8.2, 24.8],
   ]);
 
+  // White pedestrian stone promenade squeezing between Lecture Hall (#33) and West Toilet (#15)
+  buildWalkway(
+    [
+      [-16.4, 17.0],
+      [-17.25, 11.5],
+      [-17.25, 3.0],
+      [-17.0, -0.2],
+    ],
+    1.25
+  );
+
   // Crisp garden hedge bordering south side of #29 Bhineka Building above the upper road branch
   const audHedge = new THREE.Mesh(
     track(new THREE.BoxGeometry(5.8, 0.46, 0.5)),
@@ -1371,6 +1423,15 @@ export function buildCampusScene(
     redEvacMat
   );
   addEvacPath(outerLoop, orangeEvacMat);
+  addEvacPath(
+    [
+      [20.2, 30.8],
+      [15.5, 33.0],
+      [10.5, 35.0],
+      [4.8, 36.5],
+    ],
+    orangeEvacMat
+  );
   root.add(evacuationGroup);
 
   // 8. 4 Assembly Points (Titik Kumpul)
@@ -1394,26 +1455,7 @@ export function buildCampusScene(
     root.add(pad);
   });
 
-  // Indonesian Merah-Putih Flagpole in front of #2 Gedung Lobby
-  const flagGroup = new THREE.Group();
-  flagGroup.position.set(2.4, 0, 23.6);
-  const flagBase = new THREE.Mesh(track(new THREE.CylinderGeometry(0.32, 0.42, 0.25, 12)), stoneTrimMat);
-  flagBase.position.y = 0.125;
-  const pole = new THREE.Mesh(track(new THREE.CylinderGeometry(0.05, 0.06, 4.4, 8)), stairMat);
-  pole.position.y = 2.2;
-  pole.castShadow = true;
-  const flagRed = new THREE.Mesh(
-    track(new THREE.BoxGeometry(1.05, 0.34, 0.04)),
-    getSolidMat(0xdc2626)
-  );
-  flagRed.position.set(0.55, 4.18, 0);
-  const flagWhite = new THREE.Mesh(
-    track(new THREE.BoxGeometry(1.05, 0.34, 0.04)),
-    stairMat
-  );
-  flagWhite.position.set(0.55, 3.84, 0);
-  flagGroup.add(flagBase, pole, flagRed, flagWhite);
-  root.add(flagGroup);
+
 
   // 9. Build All Campus Buildings with Textured Roofs, Facades & Props
   const createBuildingGroup = (b: Building, posX: number, posZ: number, registerRef: boolean) => {
@@ -1599,45 +1641,80 @@ export function buildCampusScene(
       g.add(baleBase, balePosts, baleRoof);
       anchorHeight = 2.6;
     } else if (spec.style === 'plaza') {
-      // Natah Nusantara central ceremonial courtyard
+      // Natah Nusantara (#32) plain ceremonial green field
       const outer = new THREE.Mesh(
-        track(new THREE.BoxGeometry(spec.w, 0.12, spec.d)),
+        track(new THREE.BoxGeometry(spec.w, 0.08, spec.d)),
         walkwayMat
       );
-      outer.position.y = 0.06;
+      outer.position.y = 0.04;
       outer.receiveShadow = true;
       g.add(outer);
 
-      const innerLawn = new THREE.Mesh(
-        track(new THREE.BoxGeometry(spec.w - 2.2, 0.14, spec.d - 2.2)),
+      const plainField = new THREE.Mesh(
+        track(new THREE.BoxGeometry(spec.w - 0.9, 0.11, spec.d - 0.9)),
         grassMat
       );
-      innerLawn.position.y = 0.08;
-      innerLawn.receiveShadow = true;
-      g.add(innerLawn);
+      plainField.position.y = 0.065;
+      plainField.receiveShadow = true;
+      g.add(plainField);
 
-      const cross1 = new THREE.Mesh(
-        track(new THREE.BoxGeometry(spec.w - 1.6, 0.16, 1.5)),
-        walkwayMat
-      );
-      cross1.position.y = 0.09;
-      const cross2 = new THREE.Mesh(
-        track(new THREE.BoxGeometry(1.5, 0.16, spec.d - 1.6)),
-        walkwayMat
-      );
-      cross2.position.y = 0.09;
-      const centerpiece = new THREE.Mesh(
-        track(new THREE.CylinderGeometry(1.4, 1.6, 0.35, 16)),
+      // Ceremonial flag post with stepped pedestal & Indonesian Merah-Putih flag
+      const flagPostGroup = new THREE.Group();
+      flagPostGroup.position.set(0, 0.065, 0);
+
+      // Tiered ceremonial stone pedestal
+      const pedBase = new THREE.Mesh(
+        track(new THREE.BoxGeometry(1.6, 0.12, 1.6)),
         stoneTrimMat
       );
-      centerpiece.position.y = 0.25;
-      const centerWater = new THREE.Mesh(
-        track(new THREE.CylinderGeometry(1.1, 1.1, 0.38, 16)),
-        waterMat
+      pedBase.position.y = 0.06;
+      pedBase.receiveShadow = true;
+
+      const pedTop = new THREE.Mesh(
+        track(new THREE.BoxGeometry(1.1, 0.12, 1.1)),
+        stairMat
       );
-      centerWater.position.y = 0.26;
-      g.add(cross1, cross2, centerpiece, centerWater);
-      anchorHeight = 2.2;
+      pedTop.position.y = 0.18;
+      pedTop.receiveShadow = true;
+
+      const socket = new THREE.Mesh(
+        track(new THREE.CylinderGeometry(0.24, 0.32, 0.22, 12)),
+        stoneTrimMat
+      );
+      socket.position.y = 0.35;
+      socket.castShadow = true;
+
+      // Tall slender flag post
+      const poleGeo = track(new THREE.CylinderGeometry(0.04, 0.055, 4.8, 10));
+      const pole = new THREE.Mesh(poleGeo, stairMat);
+      pole.position.y = 2.75;
+      pole.castShadow = true;
+
+      // Golden finial sphere at top of post
+      const finial = new THREE.Mesh(
+        track(new THREE.SphereGeometry(0.08, 12, 12)),
+        getSolidMat(0xf59e0b)
+      );
+      finial.position.y = 5.18;
+
+      // Indonesian Merah-Putih Flag fluttering proudly
+      const flagRed = new THREE.Mesh(
+        track(new THREE.BoxGeometry(1.1, 0.35, 0.03)),
+        getSolidMat(0xdc2626)
+      );
+      flagRed.position.set(0.58, 4.90, 0);
+      flagRed.castShadow = true;
+
+      const flagWhite = new THREE.Mesh(
+        track(new THREE.BoxGeometry(1.1, 0.35, 0.03)),
+        getSolidMat(0xffffff)
+      );
+      flagWhite.position.set(0.58, 4.55, 0);
+      flagWhite.castShadow = true;
+
+      flagPostGroup.add(pedBase, pedTop, socket, pole, finial, flagRed, flagWhite);
+      g.add(flagPostGroup);
+      anchorHeight = 2.4;
     } else if (spec.style === 'parking') {
       const pTex = track(createParkingTexture());
       pTex.anisotropy = maxAnisotropy;
@@ -1843,11 +1920,11 @@ export function buildCampusScene(
     [-16.5, -16], [-17.5, -20], [-16, -24], [-12, -24], [-11, -15],
     [-15.5, 37.5], [-14.5, 42.5], [-8.5, 43.2],
     // North of Graha Wiyata / Office PIB / Agricultural & Mini Lake zone
-    [12, -15.5], [15.5, -15.5], [19.5, -15.5], [23, -15.5], [27, -15.5],
+    [12, -15.5], [15.5, -15.5], [19.5, -15.5], [23, -19.5], [27.5, -18.5],
     [-12.2, -31.8], [5.8, -31.2], [-4.0, -38.8],
     [-14, -46], [-10, -48], [-4, -48], [10, -47.5], [15, -45],
     // South-east around Parkir, BBraun & branched triangle median
-    [10.2, 28.2], [12.5, 29.0], [14.8, 29.6],
+    [9.5, 29.0], [12.2, 29.8], [15.0, 30.8],
     [19.5, 25.0], [29.5, 31], [19.5, 33.2], [23.5, 33.8],
     [20.0, 45.2], [11.2, 46.8],
     // Parallel entrance boulevard: outer sides & central green median (clear of #30 Security Pos)
